@@ -8,7 +8,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__inv=e});
 const lis=k=>{try{return localStorage['riad27-'+k]||''}catch(e){return''}},ecris=(k,v)=>{try{localStorage['riad27-'+k]=v}catch(e){}};
 const demande=t=>{$('t').textContent=t;$('f').hidden=false};
 const appareil=()=>{let a=lis('appareil');if(!a){a=crypto.randomUUID();ecris('appareil',a)}return a};
-const ouvre=async(cle,code)=>{let r;try{r=await fetch('app.bin?v=2ffcc46fae');if(!r.ok)throw 0;r=await r.arrayBuffer()}catch(e){$('t').textContent="Ton planner n'a pas pu se charger. Vérifie ta connexion internet, puis rouvre-le.";return true}
+const ouvre=async(cle,code)=>{let r;try{r=await fetch('app.bin?v=7fd782a278');if(!r.ok)throw 0;r=await r.arrayBuffer()}catch(e){$('t').textContent="Ton planner n'a pas pu se charger. Vérifie ta connexion internet, puis rouvre-le.";return true}
  let h;try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(cle.replace(/-/g,'+').replace(/_/g,'/')+'=='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k,r.slice(12));h=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(e){return false}
  history.replaceState(null,'',location.pathname+(code?'?code='+code:''));document.open();document.write(h);document.close();return true};
 const essaie=async code=>{$('t').textContent="Ton planner s'ouvre…";$('f').hidden=true;let r,j;try{r=await fetch(API+'/ouvrir',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,appareil:appareil()})});j=await r.json()}catch(e){return demande('Il faut internet pour la première ouverture. Vérifie ta connexion et réessaie.')}
